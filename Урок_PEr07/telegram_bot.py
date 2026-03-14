@@ -12,7 +12,7 @@ import os
 from typing import Tuple
 
 from dotenv import load_dotenv
-import telebot
+import telebot  # type: ignore[reportMissingImports]
 
 from main import initialize_system, answer_question
 from rag import RAGAssistant
@@ -32,13 +32,15 @@ def create_bot() -> telebot.TeleBot:
     """
     Создает и настраивает экземпляр Telegram-бота.
     """
-    load_dotenv()
+    # Загружаем .env из папки Урок_PEr07, даже если запуск из другой директории
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    load_dotenv(os.path.join(script_dir, ".env"))
 
     token = os.getenv("TELEGRAM_BOT_TOKEN")
     if not token:
         raise RuntimeError(
             "Не задан TELEGRAM_BOT_TOKEN в .env. "
-            "Добавьте TELEGRAM_BOT_TOKEN=your_telegram_bot_token"
+            "Добавьте TELEGRAM_BOT_TOKEN=ваш_токен_от_BotFather"
         )
 
     bot = telebot.TeleBot(token, parse_mode="HTML")

@@ -6,6 +6,9 @@ openai>=1.12.0
 # ChromaDB для локального векторного хранилища
 chromadb>=0.4.22
 
+# Новый SQLite для старых ОС (ChromaDB требует sqlite3 >= 3.35)
+pysqlite3-binary
+
 # Загрузка переменных окружения из .env файла
 python-dotenv>=1.0.0
 

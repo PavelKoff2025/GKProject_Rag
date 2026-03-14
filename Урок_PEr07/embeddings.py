@@ -5,6 +5,14 @@
 и сохраняем их в ChromaDB для быстрого семантического поиска.
 """
 
+# ChromaDB требует sqlite3 >= 3.35. На старых ОС подменяем на pysqlite3.
+try:
+    import pysqlite3  # type: ignore[reportMissingImports]
+    import sys
+    sys.modules["sqlite3"] = pysqlite3
+except ImportError:
+    pass
+
 import chromadb
 from chromadb.config import Settings
 from openai import OpenAI

@@ -8,6 +8,14 @@
 4. Интерактивный цикл общения с пользователем
 """
 
+# Подмена sqlite3 на pysqlite3 для ОС с устаревшим SQLite (ChromaDB требует >= 3.35)
+try:
+    import pysqlite3  # type: ignore[reportMissingImports]
+    import sys
+    sys.modules["sqlite3"] = pysqlite3
+except ImportError:
+    pass
+
 import os
 from dotenv import load_dotenv
 from embeddings import EmbeddingStore, get_sample_documents
